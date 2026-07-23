@@ -24,7 +24,14 @@
  * offset (into cpu->ram) about to be written, `size` the width in bytes. */
 PPCMemWriteJournal g_mem_write_journal = NULL;
 void* g_mem_write_journal_user = NULL;
-__attribute__((visibility("default"))) void ppc_set_mem_write_journal(PPCMemWriteJournal fn, void* user) {
+
+#if defined(_MSC_VER)
+#define PPC_EXPORT __declspec(dllexport)
+#else
+#define PPC_EXPORT __attribute__((visibility("default")))
+#endif
+
+PPC_EXPORT void ppc_set_mem_write_journal(PPCMemWriteJournal fn, void* user) {
     g_mem_write_journal = fn;
     g_mem_write_journal_user = user;
 }

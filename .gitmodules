@@ -76,7 +76,8 @@
 	shallow = true
 [submodule "hidapi-src"]
 	path = Externals/hidapi/hidapi-src
-	url = https://github.com/libusb/hidapi.git
+	url = https://github.com/mitchellcairns/hidapi.git
+	branch = moderngekko-fixes
 	shallow = true
 [submodule "Externals/tinygltf/tinygltf"]
 	path = Externals/tinygltf/tinygltf

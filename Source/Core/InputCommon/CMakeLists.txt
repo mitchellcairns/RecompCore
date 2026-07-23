@@ -108,6 +108,13 @@ if(WIN32)
     ControllerInterface/ForceFeedback/ForceFeedbackDevice.cpp
     ControllerInterface/ForceFeedback/ForceFeedbackDevice.h
   )
+  if(NOT MSVC)
+    # WGInput wraps Windows.Gaming.Input (WinRT), which throws on failure;
+    # it needs real exceptions even though the rest of this target (and the
+    # project default for "NOT MSVC" toolchains) builds with -fno-exceptions.
+    set_source_files_properties(ControllerInterface/WGInput/WGInput.cpp
+      PROPERTIES COMPILE_OPTIONS "-fexceptions")
+  endif()
 elseif(APPLE)
   target_sources(inputcommon PRIVATE
     ControllerInterface/Quartz/Quartz.h

@@ -30,8 +30,11 @@ set(SRCS
 )
 
 if(NOT MSVC)
-# spirv_cross requires C++11 at a minimum to compile.
-add_compile_options(-std=c++11)
+# spirv_cross requires C++11 at a minimum to compile, but C++11 mode is
+# incompatible with the MSVC STL (used here even when compiling with
+# clang.exe against the msvcrt ABI, which is "NOT MSVC" per CMake but still
+# needs the MSVC STL's own C++14+ minimum).
+add_compile_options(-std=c++20)
 
 # Silence some warnings that occur frequently to reduce noise in build logs.
 add_compile_options(-Wno-shadow)

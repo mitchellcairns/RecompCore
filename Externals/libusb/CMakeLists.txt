@@ -10,10 +10,11 @@ dolphin_disable_warnings(usb)
 
 set_target_properties(usb PROPERTIES VERSION 1.0.26)
 if(WIN32)
-    if(MSVC)
-        target_include_directories(usb BEFORE PUBLIC libusb/libusb PRIVATE libusb/msvc)
-    else()
-        target_include_directories(usb BEFORE PUBLIC libusb/libusb)
+    target_include_directories(usb BEFORE PUBLIC libusb/libusb PRIVATE libusb/msvc)
+    if(NOT MSVC)
+        # libusb/msvc/config.h is gated on _MSC_VER; clang.exe (as opposed to
+        # clang-cl) targets the same ABI here but doesn't define it itself.
+        target_compile_definitions(usb PRIVATE _MSC_VER=1944)
     endif()
 else()
 target_include_directories(usb

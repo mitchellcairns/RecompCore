@@ -177,6 +177,19 @@ if(NOT MSVC AND _M_ARM_64)
     PROPERTIES COMPILE_FLAGS "-march=armv8-a+crypto")
 endif()
 
+if(NOT MSVC AND _M_X86_64)
+  # [[gnu::target(...)]] on the individual AES-NI/SHA-NI functions isn't
+  # reliably honored on templated/constexpr functions by this clang; enabling
+  # the feature for the whole translation unit sidesteps it. Safe because
+  # both files already gate on runtime CPU detection before dispatching here.
+  set_source_files_properties(
+    Crypto/AES.cpp
+    PROPERTIES COMPILE_FLAGS "-maes")
+  set_source_files_properties(
+    Crypto/SHA1.cpp
+    PROPERTIES COMPILE_FLAGS "-msha -msse4.1")
+endif()
+
 target_link_libraries(common
 PUBLIC
   ${CMAKE_THREAD_LIBS_INIT}
